@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCare Clínica</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .orbit-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 520px;
+      padding: 3.5rem 1.5rem;
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #eef2f6 100%);
+    }
+
+    .orbit-hero__header {
+      position: relative;
+      z-index: 45;
+      text-align: center;
+      max-width: 44rem;
+      pointer-events: none;
+    }
+
+    .orbit-hero__eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .orbit-hero__title {
+      margin: 0.5rem 0 0;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      line-height: 1.1;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .orbit-hero__subtitle {
+      margin: 0.75rem auto 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    .orbit-hero__stage {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .orbit-hero__card {
+      position: absolute;
+      width: 210px;
+      aspect-ratio: 4 / 5;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+      background: var(--surface);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      will-change: transform, opacity;
+      transition: box-shadow 220ms ease;
+    }
+
+    .orbit-hero__card:hover {
+      box-shadow: 0 26px 56px rgba(15, 23, 42, 0.28);
+    }
+
+    .orbit-hero__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .orbit-hero__badge {
+      position: absolute;
+      left: 0.65rem;
+      right: 0.65rem;
+      bottom: 0.65rem;
+      padding: 0.4rem 0.65rem;
+      border-radius: 0.65rem;
+      background: rgba(15, 23, 42, 0.76);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .orbit-hero {
+        min-height: 460px;
+        padding: 2.5rem 1rem;
+      }
+
+      .orbit-hero__stage {
+        height: 240px;
+      }
+
+      .orbit-hero__card {
+        width: 156px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section
+    class="orbit-hero"
+    data-orbit-hero
+    data-eyebrow="VETCARE • Cuidado Clínico"
+    data-title="Saúde veterinária em órbita de confiança"
+    data-subtitle="Passe o cursor sobre os cartões para explorar ambientes, equipe e protocolos."
+  >
+    <div class="orbit-hero__header">
+      <span class="orbit-hero__eyebrow">VETCARE • Cuidado Clínico</span>
+      <h2 class="orbit-hero__title">Saúde veterinária em órbita de confiança</h2>
+      <p class="orbit-hero__subtitle">
+        Passe o cursor sobre os cartões para explorar ambientes, equipe e protocolos.
+      </p>
+    </div>
+
+    <div class="orbit-hero__stage" data-orbit-stage></div>
+  </section>
+
+  <script>
+    (function () {
+      const VETCARE_ITEMS = [
+        {
+          id: "consultorio",
+          label: "Consultório",
+          image: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80",
+          offsetY: 0
+        },
+        {
+          id: "exames",
+          label: "Diagnóstico",
+          image: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=80",
+          offsetY: 0
+        },
+        {
+          id: "cirurgia",
+          label: "Centro Cirúrgico",
+          image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80",
+          offsetY: 0
+        },
+        {
+          id: "internacao",
+          label: "Internação",
+          image: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80",
+          offsetY: 0
+        }
+      ];
+
+      const root = document.querySelector("[data-orbit-hero]");
+      const stage = root ? root.querySelector("[data-orbit-stage]") : null;
+      if (!root || !stage) return;
+
+      const items = VETCARE_ITEMS.slice(0, 6);
+      const cards = items.map((item) => {
+        const card = document.createElement("div");
+        card.className = "orbit-hero__card";
+
+        const img = document.createElement("img");
+        img.className = "orbit-hero__img";
+        img.src = item.image;
+        img.alt = item.label || item.id;
+        img.draggable = false;
+        if (item.offsetY) {
+          img.style.transform = `translateY(${item.offsetY}px)`;
+        }
+
+        const badge = document.createElement("span");
+        badge.className = "orbit-hero__badge";
+        badge.textContent = item.label || item.id;
+
+        card.appendChild(img);
+        card.appendChild(badge);
+        stage.appendChild(card);
+        return card;
+      });
+
+      const total = Math.max(1, cards.length);
+      const angleStep = (Math.PI * 2) / total;
+
+      let pointerX = 0;
+      let pointerY = 0;
+      let smoothX = 0;
+      let smoothY = 0;
+      const start = performance.now();
+
+      root.addEventListener("pointermove", (e) => {
+        const rect = root.getBoundingClientRect();
+        pointerX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        pointerY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      });
+
+      root.addEventListener("pointerleave", () => {
+        pointerX = 0;
+        pointerY = 0;
+      });
+
+      function tick(now) {
+        const elapsed = (now - start) / 1000;
+        smoothX += (pointerX - smoothX) * 0.08;
+        smoothY += (pointerY - smoothY) * 0.08;
+
+        const radiusX = Math.min(340, Math.max(120, root.clientWidth * 0.34));
+        const radiusY = 58;
+
+        cards.forEach((el, idx) => {
+          const theta = elapsed * 0.38 + idx * angleStep + smoothX * 1.35;
+          const x = Math.cos(theta) * radiusX;
+          const z = Math.sin(theta);
+          const y = z * radiusY + smoothY * 26;
+          const scale = 0.82 + (z + 1) * 0.14;
+          const opacity = 0.58 + (z + 1) * 0.21;
+
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          el.style.opacity = opacity.toFixed(3);
+          el.style.zIndex = String(Math.round((z + 1) * 20));
+        });
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
